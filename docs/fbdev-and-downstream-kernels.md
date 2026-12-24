@@ -48,7 +48,17 @@ this repository:
 ../orchard/bin/orchard build --platform mt8168-onyx
 ```
 
-## Physical Hardware Verification (`amazon-onyx`, 4.14.87)
+## Physical Hardware Verification (`amazon-onyx`, Mainline Linux 7.4 — Stock Omarchy-A 0.6.3-2)
+
+Tested cold-booted from eMMC (`/dev/mmcblk0p14` U-Boot chainloader → `/dev/mmcblk0p19` `userdata`) on an Amazon Fire HD 8 Plus (2020, MT8168 + MT6631, 3 GiB RAM, `dvt`, KD/HSD `jd9365d` panel) running mainline **`7.4.0-onyx-omarchy`**:
+
+- **Display & GPU:** Native `mediatek-drm` (`DSI-1` `800x1280`, `amazon,onyx-jd9365d-kd-hsd` in `panel-jadard-jd9365da-h3`) + **`panfrost` (`Mali-G52 r1 MC1`, `/dev/dri/renderD128`)** with Arch ARM `extra/mesa` (`1:26.3.3-1`, pinned via `IgnorePkg = mesa` so `orchard/mesa` does not overwrite Panfrost). Stock **`omarchy-a 0.6.3-2`** runs natively on `labwc` (`WLR_BACKENDS=drm,libinput`, `WLR_RENDERER=gles2`) with stock Quickshell (`qs`) top bar, dock, app drawer, and wallpaper — no `Xorg`, no `fbkick`, and no custom `waybar`/dock.
+- **Audio:** Native `mt8365-mt6357` ALSA card (`amazon-onyx`) with UCM2 (`MediaTek/amazon-onyx/` + `conf.d/amazon-onyx/` symlinks for `amazon-onyx.conf` with `FixedBootSequence` and `HiFi.conf`), `mt6357-accdet` 3.5 mm jack detection, and PipeWire + WirePlumber (`Built-in Audio Speakers` + `Built-in Audio Built-in microphone`).
+- **Bluetooth & Wi-Fi:** All 7 MT6631 CONNSYS modules compiled against Linux 7.4 (`wlan0` Wi-Fi working); native **BlueZ 5.88** (`hci0`, `Powered: yes`, scanning verified) via `hci_vhci` + `onyx-bt-bridge` (`/dev/stpbt` ↔ `/dev/vhci`).
+- **Input, Power & Sensors:** Goodix touchscreen, hardware keys (`mtk-pmic-keys`, `mt6779-keypad`, hall sensor `gpio-keys`), `mt6370-backlight`, IIO `bma255` auto-rotation on `DSI-1`, native `mt6357-battery` + `mt6370-charger` + `tcpci_mt6370` USB-C PD, and native Linux 7.4 S3 deep sleep (`echo mem > /sys/power/state`).
+- **Companion Overlay & Patches:** `sasobhabha/onyx-linux` (`omarchy` branch, `mainline-7.4/`), building on `frost-1256/onyx-linux` (`mainline-7.4`) and `hanaretamae/android_kernel_amazon_mt8168`.
+
+## Legacy Fallback Verification (`amazon-onyx`, 4.14.87)
 
 Tested on an Amazon Fire HD 8 Plus (2020, MT8168 + MT6631, 3 GB RAM):
 
